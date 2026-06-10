@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodTruck Sim — Simulador de Jornada</title>
+  <meta name="description" content="Simulador en tiempo real de 8 food trucks con parámetros configurables por unidad, métricas financieras y animaciones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background particles -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🚚</span>
+        <div class="logo-text">
+          <span class="logo-main">Food truck Sim</span>
+          <span class="logo-sub">Competencia IO 4051 - 2026</span>
+        </div>
+      </div>
+
+      <!-- Global params: ONLY duration + wait limit -->
+      <div class="global-inline-params">
+        <div class="global-param-field">
+          <label for="g_tiempo_total">⏱ Duración jornada (min)</label>
+          <input type="number" id="g_tiempo_total" value="240" min="60" max="600"
+            class="param-input global-input" onchange="applyGlobalParam('tiempo_total', this.value)" />
+        </div>
+        <div class="global-param-field">
+          <label for="g_limite_espera">🚪 Límite espera (min)</label>
+          <input type="number" id="g_limite_espera" value="5" min="1" max="60"
+            class="param-input global-input" onchange="applyGlobalParam('limite_espera', this.value)" />
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="speed-control">
+          <span class="speed-label">⚡ Velocidad</span>
+          <input type="range" id="simSpeed" min="1" max="100" value="1" class="speed-slider" />
+          <span class="speed-value" id="speedDisplay">1×</span>
+        </div>
+        <button id="btnStartAll" class="btn btn-primary" onclick="startAllSimulations()">
+          <span class="btn-icon">▶</span> Iniciar Todo
+        </button>
+        <button id="btnPauseAll" class="btn btn-secondary" onclick="pauseAllSimulations()" disabled>
+          <span class="btn-icon">⏸</span> Pausar
+        </button>
+        <button id="btnResetAll" class="btn btn-danger" onclick="resetAllSimulations()">
+          <span class="btn-icon">↺</span> Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cronómetro / Progress strip -->
+  <div class="chrono-strip">
+    <div class="chrono-block">
+      <span class="chrono-label">⏱ Tiempo simulado (min)</span>
+      <span class="chrono-value" id="chronoDisplay">000:00</span>
+    </div>
+    <div class="chrono-progress-wrap">
+      <div class="chrono-progress-track">
+        <div class="chrono-progress-fill" id="globalProgress"></div>
+      </div>
+      <span class="chrono-pct" id="globalProgressPct">0%</span>
+    </div>
+    <div class="chrono-block">
+      <span class="chrono-label">📡 Estado</span>
+      <span class="chrono-status" id="chronoStatus">Listo</span>
+    </div>
+  </div>
+
+  <!-- Food Truck Cards Grid -->
+  <main class="ft-grid" id="ftGrid">
+    <!-- Cards injected by JS -->
+  </main>
+
+  <!-- Ranking Panel -->
+  <section class="ranking-section">
+    <h2>🏆 Ranking de Rentabilidad</h2>
+    <div class="ranking-list" id="rankingList">
+      <div class="ranking-placeholder">Inicia la simulación para ver el ranking</div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>IO I4051 · 2026 · Simulador Monte Carlo de Food Trucks · Método de colas M/M/1</p>
+  </footer>
+
+  <script src="simulation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
